@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-warning"><i class="fas fa-gavel"></i> Panel de Moderación</h1>
+    <p class="lead">Acceso para los roles <strong>ADMIN</strong> y <strong>MODERATOR</strong>.</p>
+    
+    <hr>
+    
+    <h2 class="mt-4">Todos los Comentarios</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Post ID</th>
+                <th>Autor</th>
+                <th>Contenido</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in comentarios %}
+            <tr class="{% if not c.is_visible %}table-warning{% endif %}">
+                <td>{{ c.id }}</td>
+                <td><a href="{{ url_for('main.ver_post', post_id=c.post_id) }}">#{{ c.post_id }}</a></td>
+                <td>{{ c.autor.username }}</td>
+                <td>{{ c.contenido[:50] }}...</td>
+                <td>
+                    {% if c.is_visible %}
+                        <span class="badge bg-success">Visible</span>
+                    {% else %}
+                        <span class="badge bg-danger">Oculto</span>
+                    {% endif %}
+                </td>
+                <td>{{ c.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
